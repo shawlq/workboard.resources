@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Resources</title>
+  <meta name="theme-color" content="#0e151c" />
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css?v=20251219g" />
+</head>
+<body>
+  <div class="page" id="page">
+    <div class="bg-grid" aria-hidden="true"></div>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div class="brand-text">
+          <h1>Resources</h1>
+          <p class="brand-sub">HOST MONITOR</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="board">
+      <section class="panel panel-resources" aria-labelledby="resources-heading">
+        <div class="res-head">
+          <div>
+            <h2 class="panel-title" id="resources-heading">本机与 Windows</h2>
+            <p class="lead">算力 / 散热 / 内存 · Windows 主机 · 每 5 秒刷新</p>
+          </div>
+          <p class="res-stamp" id="res-stamp">采集中…</p>
+        </div>
+        <p class="res-error" id="res-error" hidden></p>
+        <div class="res-metrics" id="res-metrics">
+          <article class="res-card" data-metric="cpu" id="card-cpu">
+            <div class="res-card-top">
+              <span class="res-label">CPU</span>
+              <span class="res-pct" id="res-cpu-pct">—</span>
+            </div>
+            <div class="res-bar" aria-hidden="true"><span id="res-cpu-bar"></span></div>
+            <p class="res-meta" id="res-cpu-meta">使用率</p>
+            <dl class="res-facts">
+              <div class="res-fact">
+                <dt>频率</dt>
+                <dd>
+                  <strong id="res-cpu-freq">—</strong>
+                  <span id="res-cpu-freq-sub">平均 / 范围</span>
+                </dd>
+              </div>
+              <div class="res-fact" id="fact-cpu-throttle">
+                <dt>降频</dt>
+                <dd>
+                  <strong id="res-cpu-throttle">—</strong>
+                  <span id="res-cpu-throttle-sub">频率上限</span>
+                </dd>
+              </div>
+            </dl>
+          </article>
+          <article class="res-card" data-metric="gpu" id="card-gpu">
+            <div class="res-card-top">
+              <span class="res-label">GPU / 散热</span>
+              <span class="res-pct" id="res-gpu-pct">—</span>
+            </div>
+            <div class="res-bar" aria-hidden="true"><span id="res-gpu-bar"></span></div>
+            <p class="res-meta" id="res-gpu-meta">使用率</p>
+            <dl class="res-facts res-facts-3">
+              <div class="res-fact" id="fact-gpu-temp">
+                <dt>GPU 温度</dt>
+                <dd>
+                  <strong id="res-gpu-temp">—</strong>
+                  <span id="res-gpu-power">芯片</span>
+                </dd>
+              </div>
+              <div class="res-fact" id="fact-nvme">
+                <dt>NVMe</dt>
+                <dd>
+                  <strong id="res-nvme-temp">—</strong>
+                  <span>固态盘</span>
+                </dd>
+              </div>
+              <div class="res-fact" id="fact-acpi">
+                <dt>ACPI</dt>
+                <dd>
+                  <strong id="res-acpi-temp">—</strong>
+                  <span>主板最高温</span>
+                </dd>
+              </div>
+              <div class="res-fact" id="fact-gpu-thermal">
+                <dt>热降频</dt>
+                <dd>
+                  <strong id="res-gpu-thermal">—</strong>
+                  <span id="res-gpu-thermal-sub">Thermal Slowdown</span>
+                </dd>
+              </div>
+            </dl>
+          </article>
+          <article class="res-card" data-metric="memory" id="card-memory">
+            <div class="res-card-top">
+              <span class="res-label">内存</span>
+              <span class="res-pct" id="res-mem-pct">—</span>
+            </div>
+            <div class="res-meter">
+              <div class="res-meter-head">
+                <span>统一内存</span>
+                <span id="res-mem-meta">已用 / 总量</span>
+              </div>
+              <div class="res-bar" aria-hidden="true"><span id="res-mem-bar"></span></div>
+            </div>
+            <div class="res-meter">
+              <div class="res-meter-head">
+                <span>显存</span>
+                <span id="res-vram-pct">—</span>
+              </div>
+              <div class="res-bar" aria-hidden="true"><span id="res-vram-bar"></span></div>
+              <p class="res-meta" id="res-vram-meta">GPU 侧占用</p>
+            </div>
+            <p class="res-note" id="res-note">GB10 统一内存：显存按 GPU 进程分配统计，与系统内存同属一池，请勿相加。</p>
+          </article>
+          <article class="res-card" data-metric="windows" id="card-windows">
+            <div class="res-card-top">
+              <span class="res-label">Windows</span>
+              <span class="res-status" id="res-win-status">
+                <span class="res-lamp" id="res-win-lamp" aria-hidden="true"></span>
+                <span class="res-pct res-status-text" id="res-win-state">—</span>
+              </span>
+            </div>
+            <p class="res-meta" id="res-win-meta">192.168.1.2</p>
+            <dl class="res-facts">
+              <div class="res-fact">
+                <dt>主机</dt>
+                <dd>
+                  <strong id="res-win-host">—</strong>
+                  <span id="res-win-user">用户</span>
+                </dd>
+              </div>
+              <div class="res-fact">
+                <dt>网络</dt>
+                <dd>
+                  <strong id="res-win-rtt">—</strong>
+                  <span id="res-win-link">Ping / SSH</span>
+                </dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+        <div class="res-procs">
+          <div class="res-proc-card">
+            <h3 class="res-proc-title">CPU Top 5 · ≥ 1%</h3>
+            <div class="res-table-wrap">
+              <table class="res-table">
+                <thead>
+                  <tr>
+                    <th>PID</th>
+                    <th>进程</th>
+                    <th class="num">CPU</th>
+                    <th class="num">内存</th>
+                  </tr>
+                </thead>
+                <tbody id="res-cpu-body">
+                  <tr><td colspan="4" class="res-empty">采集中…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="res-proc-card">
+            <h3 class="res-proc-title">GPU 进程</h3>
+            <div class="res-table-wrap res-table-scroll">
+              <table class="res-table">
+                <thead>
+                  <tr>
+                    <th>PID</th>
+                    <th>类型</th>
+                    <th>进程</th>
+                    <th class="num">GPU 内存</th>
+                  </tr>
+                </thead>
+                <tbody id="res-gpu-body">
+                  <tr><td colspan="4" class="res-empty">采集中…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js?v=20251219g"></script>
+</body>
+</html>
